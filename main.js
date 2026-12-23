@@ -75,14 +75,16 @@ for(const e of ['focusin','focusout'])box.addEventListener(e,()=>setTimeout(hold
 document.addEventListener('visibilitychange',hold);
 let sx=0,sy=0;deck.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 deck.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>2*Math.abs(dy))show(now+(dx<0?1:-1))},{passive:true});
-fetch('updates.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(l=>{const ok=a=>(a||[]).filter(u=>u&&u.text);if(ok(l.carousel).length)fill(ok(l.carousel),ok(l.news))}).catch(()=>{});
+// verse.json is written once a day by .github/workflows/verse.yml; without it the verse in updates.json shows
+const load=f=>fetch(f,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status));
+Promise.all([load('updates.json'),load('verse.json').catch(()=>null)]).then(([l,v])=>{const ok=a=>(a||[]).filter(u=>u&&u.text);
+  const big=ok(l.carousel).map(u=>u.kind==='verse'&&v&&v.text?{...u,text:v.text,source:v.source}:u);if(big.length)fill(big,ok(l.news))}).catch(()=>{});
 
 // ---- live pieces. The GitHub line stays hidden until there is public activity to show
 const clock=()=>{$('clock').textContent=new Intl.DateTimeFormat('en-US',{timeZone:'America/Detroit',hour:'numeric',minute:'2-digit'}).format(new Date())};
 clock();setInterval(clock,10000);
 // footer: the address the page is really on, and the month its file last changed
 if(/^[\w.-]+\.[a-z]{2,}$/i.test(location.hostname)&&!/claude/.test(location.hostname))$('host').textContent=location.hostname.replace(/^www\./,'');
-if(/github\.io$/.test(location.hostname)){const d=new Date(document.lastModified);if(!isNaN(d))$('stamp').textContent=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')}
 function ago(t){const m=(Date.now()-new Date(t))/6e4,f=new Intl.RelativeTimeFormat('en',{numeric:'auto'});return m<60?f.format(-Math.round(m),'minute'):m<1440?f.format(-Math.round(m/60),'hour'):f.format(-Math.round(m/1440),'day')}
 fetch('https://api.github.com/users/AE-Emmanuel/events/public?per_page=30').then(r=>r.ok?r.json():Promise.reject(r.status)).then(ev=>{
   const say={PushEvent:'Pushed to',CreateEvent:'Created',PullRequestEvent:'Pull request in',WatchEvent:'Starred',ForkEvent:'Forked',IssuesEvent:'Issue in',PublicEvent:'Opened up'};
