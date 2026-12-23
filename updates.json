@@ -1,0 +1,36 @@
+{
+ "carousel": [
+  {
+   "text": "1st author manuscript submitted in FORGE 2027",
+   "venue": "4th ACM International Conference on AI Foundation Models and Software Engineering"
+  },
+  {
+   "text": "Our SEAMS 2026 paper is out",
+   "venue": "21st International Conference on Software Engineering for Adaptive and Self-Managing Systems"
+  },
+  {
+   "kind": "verse",
+   "text": "And the light shineth in darkness; and the darkness comprehended it not.",
+   "source": "John 1:5, KJV"
+  }
+ ],
+ "news": [
+  {
+   "date": "2026.11",
+   "text": "1st author manuscript submitted",
+   "tag": "FORGE 2027"
+  },
+  {
+   "date": "2026.04",
+   "text": "Grammar-Constrained Refinement of Safety Operational Rules",
+   "after": " published",
+   "link": "https://doi.org/10.1145/3788550.3794884",
+   "tag": "SEAMS 2026",
+   "done": true
+  },
+  {
+   "date": "2025.08",
+   "text": "Joined Prof. Khouloud Gaaloul's lab as a research assistant."
+  }
+ ]
+}
