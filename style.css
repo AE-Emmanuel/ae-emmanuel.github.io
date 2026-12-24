@@ -137,6 +137,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap
   footer .dot:last-of-type{display:none}#roll{width:100%;text-align:center}
 }
 @media(max-width:380px){aside{column-gap:14px}aside img{width:72px;height:72px}.icons a{width:34px}#bar a{padding:10px 5px;font-size:12px}#bar{padding-left:8px}#about p{font-size:17px}}
+/* one very long word or address must not widen the page */
+.say,.news li,.mail{overflow-wrap:anywhere}.slide .meta{max-width:100%}
 /* fingers need bigger targets than a mouse */
 @media(pointer:coarse){#looks button{width:34px;height:34px}.icons a{height:44px}.pub-links a{padding:9px 14px}.shut{padding:14px 0}.bars button{height:32px}.bars button::before,.bars i{top:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.bars .now i{transform:none}}
+/* on paper: dark ink, no backdrop, everything that is on the page */
+@media print{.slide:not(.on){display:none}:root,:root[data-look]{color-scheme:light;--bg:#fff;--ink:#000;--text:#1c1c22;--dim:#44444c;--faint:#55555e;--line:#ccc;--edge:#aaa;--link:#4a2ab0;--card:none}#light,#bar,#looks,#roll,.bars,.skip,footer .dot:last-of-type{display:none}#page{padding-top:0}.pub,li,article{break-inside:avoid}}

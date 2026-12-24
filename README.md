@@ -22,3 +22,7 @@ The background in `light.js` is calculated live in the browser: light strikes a 
 - Icons: Font Awesome Free (CC BY 4.0) and Academicons (SIL OFL 1.1)
 - `paper.jpg`: overview figure from [arXiv:2604.23523](https://arxiv.org/abs/2604.23523) (CC BY 4.0)
 - Daily verse: [YouVersion Platform](https://developers.youversion.com), Berean Standard Bible (public domain)
+
+## Version
+
+V0.25 (December 23, 2026): first public version.

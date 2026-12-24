@@ -83,7 +83,7 @@ Promise.all([load('updates.json'),load('verse.json').catch(()=>null)]).then(([l,
 // ---- live pieces. The GitHub line stays hidden until there is public activity to show
 const clock=()=>{$('clock').textContent=new Intl.DateTimeFormat('en-US',{timeZone:'America/Detroit',hour:'numeric',minute:'2-digit'}).format(new Date())};
 clock();setInterval(clock,10000);
-// footer: the address the page is really on, and the month its file last changed
+// footer: the address the page is really on
 if(/^[\w.-]+\.[a-z]{2,}$/i.test(location.hostname)&&!/claude/.test(location.hostname))$('host').textContent=location.hostname.replace(/^www\./,'');
 function ago(t){const m=(Date.now()-new Date(t))/6e4,f=new Intl.RelativeTimeFormat('en',{numeric:'auto'});return m<60?f.format(-Math.round(m),'minute'):m<1440?f.format(-Math.round(m/60),'hour'):f.format(-Math.round(m/1440),'day')}
 fetch('https://api.github.com/users/AE-Emmanuel/events/public?per_page=30').then(r=>r.ok?r.json():Promise.reject(r.status)).then(ev=>{
