@@ -1,7 +1,12 @@
 name: Verse of the day
 on:
   schedule:
-    - cron: '17 5 * * *' # just after midnight in Michigan (1:17 am in summer)
+    # GitHub can start a scheduled run hours late, so try several times in the night (Michigan time, winter).
+    # Once today's verse is saved, the later runs change nothing.
+    - cron: '17 5 * * *' # 12:17 am
+    - cron: '43 6 * * *' # 1:43 am
+    - cron: '13 8 * * *' # 3:13 am
+    - cron: '37 10 * * *' # 5:37 am
   workflow_dispatch:
 permissions:
   contents: write
